@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bảng giá sản phẩm</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f7f7f7; }
+  .wrap { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+  h1 { margin: 0 0 12px; }
+  .table-box { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;      
+  }
+  thead th {
+    background: #333;
+    color: #fff;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) {           
+    background: #f9f9f9;
+  }
+  tbody tr:hover {                   
+    background: #d0ebff;
+  }
+  tfoot td {
+    background: #fafafa;
+    font-weight: bold;
+  }
+
+
+
+
+  @media (max-width: 768px) {
+    table, thead, tbody, tfoot, th, td, tr { display: block; width: 100%; }
+    thead { display: none; } 
+    tr { margin-bottom: 12px; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; }
+    td { border: none; border-bottom: 1px solid #eee; display: grid; grid-template-columns: 140px 1fr; gap: 8px; padding: 10px 12px; }
+    td:last-child { border-bottom: none; }
+    td::before {
+      content: attr(data-label);      
+      font-weight: bold;
+      color: #555;
+    }
+    tfoot td {
+      display: block;
+      border: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Bảng giá sản phẩm</h1>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tên sản phẩm</th>
+            <th>Mô tả</th>
+            <th>Giá</th>
+            <th>Khuyến mãi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="STT">#01</td>
+            <td data-label="Tên sản phẩm">Tai nghe AirPod Pro</td>
+            <td data-label="Mô tả">Âm thanh ấn tượng, chống ồn chủ động</td>
+            <td data-label="Giá">6.290.000₫</td>
+            <td data-label="Khuyến mãi"><span class="badge">-10%</span></td>
+          </tr>
+          <tr>
+            <td data-label="STT">#02</td>
+            <td data-label="Tên sản phẩm">Bàn phím Cơ</td>
+            <td data-label="Mô tả">Switch blue, LED, fullsize</td>
+            <td data-label="Giá">1.590.000₫</td>
+            <td data-label="Khuyến mãi"><span class="badge">Freeship</span></td>
+          </tr>
+          <tr>
+            <td data-label="STT">#03</td>
+            <td data-label="Tên sản phẩm">Chuột Không dây</td>
+            <td data-label="Mô tả">Silent click</td>
+            <td data-label="Giá">399.000₫</td>
+            <td data-label="Khuyến mãi">—</td>
+          </tr>
+
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">Giá đã bao gồm VAT (nếu có). Vui lòng liên hệ để biết tồn kho.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
